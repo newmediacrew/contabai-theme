@@ -68,7 +68,7 @@ $mmPhoto      = $mmPhotos !== [] ? get_theme_file_uri('assets/img/hero/' . basen
                 <?php if ($mmLanguages !== []) : ?>
                 <div class="mt-4 flex flex-wrap gap-2">
                     <?php foreach ($mmLanguages as $mmLanguage) : ?>
-                        <a href="<?php echo esc_url($mmLanguage['url']); ?>" hreflang="<?php echo esc_attr(strtolower($mmLanguage['code'])); ?>"<?php echo $mmLanguage['current'] ? ' aria-current="true"' : ''; ?> class="inline-flex h-10 min-w-11 items-center justify-center rounded-full border border-white/35 px-3 text-sm font-semibold no-underline <?php echo $mmLanguage['current'] ? 'bg-white text-neutral-900' : 'bg-white/10 text-white'; ?>"><?php echo esc_html($mmLanguage['code']); ?></a>
+                        <a href="<?php echo esc_url($mmLanguage['url']); ?>" hreflang="<?php echo esc_attr(strtolower($mmLanguage['code'])); ?>"<?php echo $mmLanguage['current'] ? ' aria-current="true"' : ''; ?> class="inline-flex items-center rounded-full border px-4 py-2 text-sm font-semibold no-underline backdrop-blur-sm transition <?php echo $mmLanguage['current'] ? 'border-white bg-white text-neutral-900' : 'border-white/35 bg-white/10 text-white hover:bg-white/20'; ?>"><?php echo esc_html($mmLanguage['code']); ?></a>
                     <?php endforeach; ?>
                 </div>
                 <?php endif; ?>
