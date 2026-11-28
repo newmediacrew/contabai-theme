@@ -746,3 +746,6 @@ msgstr "Zet de kleuren, lettertypen, typografie, achtergrond en de look van de h
 
 msgid "Restore the default design and typography? Your own colours and fonts will be replaced."
 msgstr "Standaardontwerp en typografie herstellen? Je eigen kleuren en lettertypen worden vervangen."
+
+msgid "Language"
+msgstr "Taal"

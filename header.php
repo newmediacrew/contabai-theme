@@ -101,6 +101,8 @@ if (get_option('theme_topbar_enabled', '0') === '1') {
         </div>
 
         <div class="flex shrink-0 items-center gap-2">
+            <?php get_template_part('template-parts/language-switch'); ?>
+
             <?php if ($isLoggedIn) : ?>
             <a href="<?php echo esc_url($chatUrl); ?>" title="<?php esc_attr_e('Chats', 'contabai-theme'); ?>" aria-label="<?php esc_attr_e('Chats', 'contabai-theme'); ?>"
                class="contabai-header-icon relative inline-flex items-center justify-center rounded-full p-2 text-neutral-700 no-underline transition hover:bg-neutral-100">

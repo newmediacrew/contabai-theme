@@ -677,3 +677,6 @@ msgstr ""
 
 msgid "Restore the default design and typography? Your own colours and fonts will be replaced."
 msgstr ""
+
+msgid "Language"
+msgstr ""

@@ -25,6 +25,7 @@
 .contabai-reveal-on .contabai-reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
 .contabai-reveal-on .contabai-reveal.is-visible { opacity: 1; transform: none; }
 .contabai-chat-badge { background: var(--theme-color, #ff5400); display: none; }
+.contabai-lang-menu a[aria-current] { color: var(--theme-color, #ff5400); }
 .contabai-topbar { background: var(--topbar-bg, #1f2d3d); color: var(--topbar-text, #fff); }
 .contabai-topbar-inner { background: var(--topbar-bg, #1f2d3d); }
 .contabai-topbar-icon-1 { color: var(--topbar-icon-1-color, #22c55e); }

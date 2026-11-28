@@ -746,3 +746,6 @@ msgstr "Setzt Farben, Schriften, Typografie, Hintergrund und den Look des Hero a
 
 msgid "Restore the default design and typography? Your own colours and fonts will be replaced."
 msgstr "Standarddesign und Typografie wiederherstellen? Deine eigenen Farben und Schriften werden ersetzt."
+
+msgid "Language"
+msgstr "Sprache"

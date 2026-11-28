@@ -743,3 +743,6 @@ msgstr "Devuelve los colores, las fuentes, la tipografía, el fondo y el aspecto
 
 msgid "Restore the default design and typography? Your own colours and fonts will be replaced."
 msgstr "¿Restaurar el diseño y la tipografía predeterminados? Se sustituirán tus propios colores y fuentes."
+
+msgid "Language"
+msgstr "Idioma"
