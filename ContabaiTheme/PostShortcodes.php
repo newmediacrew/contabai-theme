@@ -22,16 +22,15 @@ class PostShortcodes
         add_shortcode('mitabon_faq', [$this, 'faq']);
         add_shortcode('mitabon_q', [$this, 'question']);
         add_shortcode('mitabon_list', [$this, 'bulletList']);
-        add_shortcode('mitabon_li', [$this, 'bulletItem']);
         add_shortcode('mitabon_quote', [$this, 'quote']);
         add_filter('wpseo_schema_graph', [$this, 'schema'], 10, 2);
     }
 
     public function quickPicks($atts, $content = ''): string
     {
-        $atts = shortcode_atts(['title' => ''], $atts, 'mitabon_quick_picks');
+        $atts = shortcode_atts(['title' => '', 'image' => ''], $atts, 'mitabon_quick_picks');
 
-        return self::band($atts['title'], '<div class="' . self::GRID . '">' . self::children((string) $content, 'mitabon_pick') . '</div>');
+        return self::band($atts['title'], '<div class="' . self::GRID . '">' . self::children((string) $content, 'mitabon_pick') . '</div>', $atts['image']);
     }
 
     public function pick($atts, $content = ''): string
@@ -45,7 +44,7 @@ class PostShortcodes
     public function card($atts, $content = ''): string
     {
         $atts = shortcode_atts([
-            'number' => '', 'title' => '', 'best_for_label' => '', 'best_for' => '', 'badges' => '', 'band' => 'yes',
+            'number' => '', 'title' => '', 'best_for_label' => '', 'best_for' => '', 'badges' => '', 'band' => 'yes', 'image' => '',
             'lat' => '', 'lon' => '', 'schema' => '', 'locality' => '',
         ], $atts, 'mitabon_card');
         $content = (string) $content;
@@ -65,19 +64,15 @@ class PostShortcodes
             $out .= '<p>' . ($atts['best_for_label'] !== '' ? '<strong>' . esc_html($atts['best_for_label']) . '</strong> ' : '') . esc_html($atts['best_for']) . '</p>';
         }
 
-        $body = (string) preg_replace('/' . get_shortcode_regex(['mitabon_fact', 'mitabon_maps']) . '/', '', $content);
-        $body = trim(wp_kses((string) preg_replace('#</?p>|<br\s*/?>#i', "\n", $body), self::INLINE));
-        if ($body !== '') {
-            $out .= wpautop($body, false);
-        }
+        $out .= self::paragraphs((string) preg_replace('/' . get_shortcode_regex(['mitabon_fact', 'mitabon_maps', 'mitabon_list']) . '/', '', $content));
 
         $facts = self::children($content, 'mitabon_fact');
         if ($facts !== '') {
             $grid = '<div class="' . self::GRID . '">' . $facts . '</div>';
-            $out .= $atts['band'] === 'no' ? $grid : self::band('', $grid);
+            $out .= $atts['band'] === 'no' ? $grid : self::band('', $grid, $atts['image']);
         }
 
-        return $out . self::children($content, 'mitabon_maps');
+        return $out . self::children($content, 'mitabon_list') . self::children($content, 'mitabon_maps');
     }
 
     public function maps($atts): string
@@ -93,9 +88,9 @@ class PostShortcodes
 
     public function facts($atts, $content = ''): string
     {
-        $atts = shortcode_atts(['title' => ''], $atts, 'mitabon_facts');
+        $atts = shortcode_atts(['title' => '', 'image' => ''], $atts, 'mitabon_facts');
 
-        return self::band($atts['title'], '<div class="' . self::GRID . '">' . self::children((string) $content, 'mitabon_fact') . '</div>');
+        return self::band($atts['title'], '<div class="' . self::GRID . '">' . self::children((string) $content, 'mitabon_fact') . '</div>', $atts['image']);
     }
 
     public function fact($atts, $content = ''): string
@@ -111,10 +106,10 @@ class PostShortcodes
 
     public function steps($atts, $content = ''): string
     {
-        $atts = shortcode_atts(['title' => '', 'band' => 'no'], $atts, 'mitabon_steps');
+        $atts = shortcode_atts(['title' => '', 'band' => 'no', 'image' => ''], $atts, 'mitabon_steps');
         $list = '<ol class="contabai-post-steps m-0 list-none space-y-5 p-0">' . self::children((string) $content, 'mitabon_step') . '</ol>';
         if ($atts['band'] === 'yes') {
-            return self::band($atts['title'], $list);
+            return self::band($atts['title'], $list, $atts['image']);
         }
 
         return ($atts['title'] !== '' ? '<h2>' . esc_html($atts['title']) . '</h2>' : '') . $list;
@@ -122,10 +117,11 @@ class PostShortcodes
 
     public function step($atts, $content = ''): string
     {
-        $atts = shortcode_atts(['title' => ''], $atts, 'mitabon_step');
+        $atts  = shortcode_atts(['title' => ''], $atts, 'mitabon_step');
+        $title = $atts['title'] !== '' ? '<h3 class="mb-1 mt-1">' . esc_html($atts['title']) . '</h3>' : '';
 
-        return '<li class="flex gap-4"><span class="contabai-post-step-num contabai-accent-bg"></span><div class="min-w-0">'
-            . '<h3 class="mb-1 mt-1">' . esc_html($atts['title']) . '</h3><div>' . self::text((string) $content) . '</div></div></li>';
+        return '<li class="flex gap-4"><span class="contabai-post-step-num contabai-accent-bg"></span><div class="min-w-0 pt-1">'
+            . $title . '<div>' . self::text((string) $content) . '</div></div></li>';
     }
 
     public function tip($atts, $content = ''): string
@@ -148,9 +144,9 @@ class PostShortcodes
 
     public function faq($atts, $content = ''): string
     {
-        $atts = shortcode_atts(['title' => ''], $atts, 'mitabon_faq');
+        $atts = shortcode_atts(['title' => '', 'image' => ''], $atts, 'mitabon_faq');
 
-        return self::band($atts['title'], '<div class="space-y-3">' . self::children((string) $content, 'mitabon_q') . '</div>');
+        return self::band($atts['title'], '<div class="space-y-3">' . self::children((string) $content, 'mitabon_q') . '</div>', $atts['image']);
     }
 
     public function question($atts, $content = ''): string
@@ -160,17 +156,32 @@ class PostShortcodes
         return '<details class="contabai-post-tile group">'
             . '<summary class="contabai-post-tile-value flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">' . esc_html($q)
             . '<span class="shrink-0 transition group-open:rotate-180">' . Heroicon::outline('chevron-down', 'w-4 h-4') . '</span></summary>'
-            . '<div class="contabai-post-tile-sub mt-3 leading-relaxed">' . self::text($a) . '</div></details>';
+            . '<div class="contabai-post-tile-sub mt-3 leading-relaxed">' . self::paragraphs($a) . '</div></details>';
     }
 
     public function bulletList($atts, $content = ''): string
     {
-        return '<ul class="m-0 mb-6 list-none space-y-3 p-0">' . self::children((string) $content, 'mitabon_li') . '</ul>';
-    }
+        $atts  = shortcode_atts(['title' => '', 'style' => 'dot', 'columns' => '', 'band' => 'no', 'image' => ''], $atts, 'mitabon_list');
+        $style = in_array($atts['style'], ['check', 'links'], true) ? $atts['style'] : 'dot';
+        preg_match_all('/' . get_shortcode_regex(['mitabon_item']) . '/', (string) $content, $matches, PREG_SET_ORDER);
 
-    public function bulletItem($atts, $content = ''): string
-    {
-        return '<li class="flex gap-3"><span class="contabai-post-accent mt-0.5 flex-none">' . Heroicon::solid('check-circle', 'w-5 h-5') . '</span><span class="min-w-0">' . self::text((string) $content) . '</span></li>';
+        $items = '';
+        foreach ($matches as $m) {
+            $item = shortcode_atts(['label' => ''], shortcode_parse_atts($m[3]));
+            $text = ($item['label'] !== '' ? '<strong>' . esc_html($item['label']) . '</strong> ' : '') . self::text($m[5]);
+            if ($style === 'links') {
+                $items .= '<li class="contabai-post-tile contabai-post-link-card">' . $text . '</li>';
+            } elseif ($style === 'check') {
+                $items .= '<li class="flex gap-3"><span class="contabai-post-accent mt-0.5 flex-none">' . Heroicon::solid('check-circle', 'w-5 h-5') . '</span><span class="min-w-0">' . $text . '</span></li>';
+            } else {
+                $items .= '<li class="flex gap-3"><span class="contabai-post-dot"></span><span class="min-w-0">' . $text . '</span></li>';
+            }
+        }
+
+        $layout = $atts['columns'] === '2' ? 'grid gap-3 sm:grid-cols-2' : ($style === 'links' ? 'grid gap-3' : 'space-y-3');
+        $list   = ($atts['title'] !== '' ? '<h3>' . esc_html($atts['title']) . '</h3>' : '') . '<ul class="m-0 mb-6 list-none p-0 ' . $layout . '">' . $items . '</ul>';
+
+        return $atts['band'] === 'yes' ? self::band('', $list, $atts['image']) : $list;
     }
 
     public function quote($atts, $content = ''): string
@@ -229,14 +240,14 @@ class PostShortcodes
         return $graph;
     }
 
-    private static function band(string $title, string $inner): string
+    private static function band(string $title, string $inner, string $imageId = ''): string
     {
-        $image = PhotoHero::image((int) get_the_ID());
-        $out   = '<section class="contabai-post-band">';
-        if ($image !== '') {
-            $out .= '<img src="' . esc_url($image) . '" alt="" loading="lazy" decoding="async" class="contabai-post-band-img">';
+        $img = wp_get_attachment_image(absint($imageId), 'full', false, ['class' => 'contabai-post-band-img', 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '100vw']);
+        if ($img === '') {
+            $src = PhotoHero::image((int) get_the_ID());
+            $img = $src !== '' ? '<img src="' . esc_url($src) . '" alt="" loading="lazy" decoding="async" class="contabai-post-band-img">' : '';
         }
-        $out .= '<div class="mx-auto w-full max-w-7xl px-4 py-32">';
+        $out = '<section class="contabai-post-band">' . $img . '<div class="mx-auto w-full max-w-7xl px-4 py-32">';
         if ($title !== '') {
             $out .= '<h2 class="contabai-post-band-eyebrow mb-6 mt-0 text-xs uppercase tracking-[0.28em]">' . esc_html($title) . '</h2>';
         }
@@ -267,6 +278,13 @@ class PostShortcodes
     private static function text(string $content): string
     {
         return trim(wp_kses($content, self::INLINE));
+    }
+
+    private static function paragraphs(string $content): string
+    {
+        $text = trim(wp_kses((string) preg_replace('#</?p>|<br\s*/?>#i', "\n", $content), self::INLINE));
+
+        return $text !== '' ? wpautop($text, false) : '';
     }
 
     private static function plain(string $content): string

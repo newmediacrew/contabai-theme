@@ -198,6 +198,11 @@
 .contabai-post-step-num::before { counter-increment: contabai-step; content: counter(contabai-step); }
 .contabai-post-tip { margin-block: 2rem; padding: 1.5rem; border-radius: 1rem; background: color-mix(in srgb, var(--theme-color, #ff5400) 8%, #fff); }
 .contabai-post-accent { color: var(--theme-color, #ff5400); }
+.contabai-post-dot { flex: none; width: .5rem; height: .5rem; margin-top: .55em; border-radius: 9999px; background: var(--theme-color, #ff5400); }
+.contabai-post-link-card { position: relative; transition: border-color .15s ease; }
+.contabai-post-link-card:hover { border-color: var(--theme-color, #ff5400); }
+.contabai-post-link-card a::after { content: ""; position: absolute; inset: 0; }
+.contabai-post-tile p:last-child { margin-bottom: 0; }
 .contabai-post-quote { margin-block: 2rem; padding-left: 1.5rem; border-left: 4px solid var(--theme-color, #ff5400); }
 .contabai-post-quote p { margin: 0; font-size: clamp(1.25rem, 2.5vw, 1.6rem); line-height: 1.35; color: var(--heading-color, #111827); }
 .contabai-post-quote-cite { margin-top: .75rem; font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--eyebrow-color, #8f5320); }

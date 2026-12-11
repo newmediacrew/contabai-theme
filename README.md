@@ -24,20 +24,20 @@ Fonts are self-hosted: no requests to Google.
 
 ## Guide post shortcodes
 
-Designed blocks for blog posts. Facts, picks and the FAQ sit on a full-width photo band (the post's featured image). Every heading and label comes from an attribute, so the same shortcodes work on every language site.
+Designed blocks for blog posts. Facts, picks and the FAQ sit on a full-width photo band. `image` is the media ID of the band's photo; without it (or with an ID that is not an image) the band uses the post's featured image. Every heading and label comes from an attribute, so the same shortcodes work on every language site.
 
 | Shortcode | Children | Attributes |
 |-----------|----------|------------|
-| `[mitabon_quick_picks]` | `[mitabon_pick label]` | `title` |
-| `[mitabon_card]` | `[mitabon_fact]`, `[mitabon_maps label url]` | `number`, `title`, `best_for_label`, `best_for`, `badges` (separated by `\|`), `band` (`yes`/`no`), `schema`, `lat`, `lon`, `locality` |
-| `[mitabon_facts]` | `[mitabon_fact label sub]` | `title` |
-| `[mitabon_steps]` | `[mitabon_step title]` | `title`, `band` (`no`/`yes`) |
+| `[mitabon_quick_picks]` | `[mitabon_pick label]` | `title`, `image` |
+| `[mitabon_card]` | `[mitabon_fact]`, `[mitabon_list]`, `[mitabon_maps label url]` | `number`, `title`, `best_for_label`, `best_for`, `badges` (separated by `\|`), `band` (`yes`/`no`), `image`, `schema`, `lat`, `lon`, `locality` |
+| `[mitabon_facts]` | `[mitabon_fact label sub]` | `title`, `image` |
+| `[mitabon_steps]` | `[mitabon_step title]` (title optional) | `title`, `band` (`no`/`yes`), `image` |
 | `[mitabon_tip]` | `[mitabon_tip_item label]` | `title` |
-| `[mitabon_faq]` | `[mitabon_q q]`, or `[mitabon_question]` inside it for a question with quotes | `title` |
-| `[mitabon_list]` | `[mitabon_li]` | — |
+| `[mitabon_list]` | `[mitabon_item label]` (label optional) | `title`, `style` (`dot`/`check`/`links`), `columns` (`2`), `band` (`no`/`yes`), `image` |
+| `[mitabon_faq]` | `[mitabon_q q]`, or `[mitabon_question]` inside it for a question with quotes | `title`, `image` |
 | `[mitabon_quote]` | — | `cite` |
 
-Text goes between the opening and closing tag; `<strong>`, `<em>` and `<a href>` are kept. With Yoast SEO, the FAQ and the cards that have a `schema` type are added to the page's structured data.
+Text goes between the opening and closing tag; `<p>`, `<strong>`, `<em>` and `<a href>` are kept. Labels are printed as given (include the colon yourself). With `style="links"` each item is a card, made clickable by the link inside it. With Yoast SEO, the FAQ and the cards that have a `schema` type are added to the page's structured data.
 
 ## Updates
 
