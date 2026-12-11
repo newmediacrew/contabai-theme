@@ -22,6 +22,23 @@ Branding · Hero · Top bar · Typography · Background · Socials · Updates ·
 
 Fonts are self-hosted: no requests to Google.
 
+## Guide post shortcodes
+
+Designed blocks for blog posts. Facts, picks and the FAQ sit on a full-width photo band (the post's featured image). Every heading and label comes from an attribute, so the same shortcodes work on every language site.
+
+| Shortcode | Children | Attributes |
+|-----------|----------|------------|
+| `[mitabon_quick_picks]` | `[mitabon_pick label]` | `title` |
+| `[mitabon_card]` | `[mitabon_fact]`, `[mitabon_maps label url]` | `number`, `title`, `best_for_label`, `best_for`, `badges` (separated by `\|`), `band` (`yes`/`no`), `schema`, `lat`, `lon`, `locality` |
+| `[mitabon_facts]` | `[mitabon_fact label sub]` | `title` |
+| `[mitabon_steps]` | `[mitabon_step title]` | `title`, `band` (`no`/`yes`) |
+| `[mitabon_tip]` | `[mitabon_tip_item label]` | `title` |
+| `[mitabon_faq]` | `[mitabon_q q]`, or `[mitabon_question]` inside it for a question with quotes | `title` |
+| `[mitabon_list]` | `[mitabon_li]` | — |
+| `[mitabon_quote]` | — | `cite` |
+
+Text goes between the opening and closing tag; `<strong>`, `<em>` and `<a href>` are kept. With Yoast SEO, the FAQ and the cards that have a `schema` type are added to the page's structured data.
+
 ## Updates
 
 New versions appear in **Dashboard → Updates** like any other theme. **Development mode** (Advanced tab) switches this off for a development copy.
