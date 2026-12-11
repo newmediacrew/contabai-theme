@@ -37,22 +37,24 @@
             'crumbs'     => $crumbs,
         ]);
         ?>
-        <div class="mx-auto max-w-7xl px-4 py-10">
-            <div class="entry-content" itemprop="articleBody"><?php the_content(); ?></div>
+        <div class="py-10">
+            <div class="entry-content contabai-post-content" itemprop="articleBody"><?php the_content(); ?></div>
 
             <?php if (! empty($categories)) : ?>
-                <footer class="mt-10 border-t border-neutral-200 pt-6">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <?php foreach ($categories as $cat) :
-                            $badge_tag = 'a';
-                            $badge_variant = 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200';
-                            $badge_extra = 'no-underline transition';
-                            $badge_attrs = 'href="' . esc_url(get_category_link($cat->term_id)) . '"';
-                            $badge_body = esc_html($cat->name);
-                            include get_template_directory() . '/template-parts/badge.php';
-                        endforeach; ?>
-                    </div>
-                </footer>
+                <div class="mx-auto max-w-7xl px-4">
+                    <footer class="mt-10 border-t border-neutral-200 pt-6">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <?php foreach ($categories as $cat) :
+                                $badge_tag = 'a';
+                                $badge_variant = 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200';
+                                $badge_extra = 'no-underline transition';
+                                $badge_attrs = 'href="' . esc_url(get_category_link($cat->term_id)) . '"';
+                                $badge_body = esc_html($cat->name);
+                                include get_template_directory() . '/template-parts/badge.php';
+                            endforeach; ?>
+                        </div>
+                    </footer>
+                </div>
             <?php endif; ?>
         </div>
     </article>

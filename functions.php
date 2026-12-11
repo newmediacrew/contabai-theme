@@ -1,6 +1,7 @@
 <?php
 
 use ContabaiTheme\Heroicon;
+use ContabaiTheme\PostShortcodes;
 use ContabaiTheme\ThemeSettings\ThemeSettings;
 use ContabaiTheme\ThemeUpdater;
 
@@ -55,7 +56,7 @@ add_action('init', function () {
 });
 
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('contabai-theme-css', get_template_directory_uri() . '/assets/css/theme.css', [], '76');
+    wp_enqueue_style('contabai-theme-css', get_template_directory_uri() . '/assets/css/theme.css', [], '77');
 });
 
 add_action('wp_head', function () {
@@ -77,6 +78,10 @@ if (class_exists(ThemeSettings::class)) {
 
 if (class_exists(ThemeUpdater::class)) {
     new ThemeUpdater();
+}
+
+if (class_exists(PostShortcodes::class)) {
+    new PostShortcodes();
 }
 
 add_filter('nav_menu_item_title', function ($title, $item) {
