@@ -680,3 +680,6 @@ msgstr ""
 
 msgid "Language"
 msgstr ""
+
+msgid "Cookie settings"
+msgstr ""

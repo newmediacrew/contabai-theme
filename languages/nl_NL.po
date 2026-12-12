@@ -749,3 +749,6 @@ msgstr "Standaardontwerp en typografie herstellen? Je eigen kleuren en lettertyp
 
 msgid "Language"
 msgstr "Taal"
+
+msgid "Cookie settings"
+msgstr "Cookie-instellingen"

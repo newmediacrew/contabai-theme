@@ -34,6 +34,10 @@ foreach ($socialDefs as $def) {
                     <span aria-hidden="true" class="text-neutral-300">&middot;</span>
                     <a href="<?php echo esc_url($link['url']); ?>" class="contabai-link text-neutral-500 transition hover:text-neutral-900"><?php echo esc_html($link['label']); ?></a>
                 <?php endforeach; ?>
+                <?php if (function_exists('contabai_google_tag_id') && contabai_google_tag_id() !== '') : ?>
+                    <span aria-hidden="true" class="text-neutral-300">&middot;</span>
+                    <a href="#cookie-settings" class="contabai-link text-neutral-500 transition hover:text-neutral-900"><?php esc_html_e('Cookie settings', 'contabai-theme'); ?></a>
+                <?php endif; ?>
             </div>
             <a href="https://www.contabai.network" target="_blank" rel="noopener noreferrer" class="text-xs text-neutral-400 contabai-link transition-colors hover:text-neutral-600"><?php esc_html_e('Powered by Contabai', 'contabai-theme'); ?></a>
         </div>

@@ -749,3 +749,6 @@ msgstr "Standarddesign und Typografie wiederherstellen? Deine eigenen Farben und
 
 msgid "Language"
 msgstr "Sprache"
+
+msgid "Cookie settings"
+msgstr "Cookie-Einstellungen"

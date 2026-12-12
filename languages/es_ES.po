@@ -746,3 +746,6 @@ msgstr "¿Restaurar el diseño y la tipografía predeterminados? Se sustituirán
 
 msgid "Language"
 msgstr "Idioma"
+
+msgid "Cookie settings"
+msgstr "Configuración de cookies"

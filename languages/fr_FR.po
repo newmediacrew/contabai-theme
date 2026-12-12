@@ -727,3 +727,6 @@ msgstr "Restaurer le design et la typographie par défaut ? Tes propres couleurs
 
 msgid "Language"
 msgstr "Langue"
+
+msgid "Cookie settings"
+msgstr "Paramètres des cookies"

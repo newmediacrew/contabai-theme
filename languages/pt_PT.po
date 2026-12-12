@@ -727,3 +727,6 @@ msgstr "Repor o design e a tipografia predefinidos? As tuas próprias cores e ti
 
 msgid "Language"
 msgstr "Idioma"
+
+msgid "Cookie settings"
+msgstr "Definições de cookies"
