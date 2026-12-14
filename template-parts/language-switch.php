@@ -9,7 +9,7 @@ if ($languages === []) {
 }
 $current = strtoupper(substr(get_locale(), 0, 2));
 ?>
-<div class="relative hidden lg:block" x-data="{ langOpen: false }" x-on:click.outside="langOpen = false" x-on:keydown.escape.window="langOpen = false">
+<div class="relative" x-data="{ langOpen: false }" x-on:click.outside="langOpen = false" x-on:keydown.escape.window="langOpen = false">
     <button type="button" x-on:click="langOpen = ! langOpen" x-bind:aria-expanded="langOpen" title="<?php esc_attr_e('Language', 'contabai-theme'); ?>" aria-label="<?php esc_attr_e('Language', 'contabai-theme'); ?>"
             class="contabai-header-icon inline-flex items-center gap-2 rounded-full border border-neutral-200 px-4 py-2 text-sm font-medium text-neutral-700 transition hover:bg-neutral-100">
         <?php echo Heroicon::outline('language', 'w-4 h-4'); ?><?php echo esc_html($current); ?>

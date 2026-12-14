@@ -125,7 +125,12 @@ if (get_option('theme_topbar_enabled', '0') === '1') {
                 <span class="hidden sm:inline"><?php esc_html_e('My hub', 'contabai-theme'); ?></span>
             </a>
 
-            <?php get_template_part('template-parts/mobile-menu', null, ['ctaShow' => $ctaShow, 'ctaLabel' => $ctaLabel, 'ctaUrl' => $ctaUrl, 'accountUrl' => $accountUrl]); ?>
+            <?php
+            $menuLocations = get_nav_menu_locations();
+            if (! empty($menuLocations['header_navigation']) && wp_get_nav_menu_items($menuLocations['header_navigation'])) {
+                get_template_part('template-parts/mobile-menu', null, ['ctaShow' => $ctaShow, 'ctaLabel' => $ctaLabel, 'ctaUrl' => $ctaUrl, 'accountUrl' => $accountUrl]);
+            }
+            ?>
         </div>
     </nav>
 </header>
