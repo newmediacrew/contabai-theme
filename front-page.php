@@ -20,7 +20,7 @@
 
 <?php get_template_part('template-parts/home-howitworks'); ?>
 
-<?php get_template_part('template-parts/home-islands'); ?>
+<?php get_template_part('template-parts/home-countries'); ?>
 
 <?php get_template_part('template-parts/home-host'); ?>
 

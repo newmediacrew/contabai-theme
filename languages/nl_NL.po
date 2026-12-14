@@ -406,9 +406,6 @@ msgstr "Nog niet op de kaart?"
 msgid "On hover"
 msgstr "Bij hover"
 
-msgid "Our first islands"
-msgstr "Onze eerste eilanden"
-
 msgid "Overlay color"
 msgstr "Overlay-kleur"
 
@@ -628,13 +625,6 @@ msgid "Use listing cover photos"
 msgstr "Omslagfoto's van accommodaties gebruiken"
 
 msgid ""
-"We are starting close to home, in the Dutch Caribbean — and rolling out "
-"worldwide from there."
-msgstr ""
-"We beginnen dicht bij huis, in de Nederlandse Cariben — en breiden van "
-"daaruit wereldwijd uit."
-
-msgid ""
 "We were tired of watching that. So Mitabon works the other way round — you "
 "book straight with the host, the money never passes through us, and no "
 "platform commission inflates the price. Fair for you, fair for the people "
@@ -644,9 +634,6 @@ msgstr ""
 "boekt rechtstreeks bij de host, het geld loopt nooit via ons, en geen "
 "platformcommissie jaagt de prijs op. Eerlijk voor jou, eerlijk voor de "
 "mensen die hun deuren openen."
-
-msgid "Where it all starts"
-msgstr "Waar het allemaal begint"
 
 msgid "Why Mitabon"
 msgstr "Waarom Mitabon"
@@ -689,8 +676,6 @@ msgstr "Nu controleren"
 
 msgid "Release notes"
 msgstr "Release-opmerkingen"
-
-
 
 #, php-format
 msgid "GitHub is not reachable: %s"
@@ -752,3 +737,12 @@ msgstr "Taal"
 
 msgid "Cookie settings"
 msgstr "Cookie-instellingen"
+
+msgid "Where to next?"
+msgstr "Waar wil je heen?"
+
+msgid "Our destinations"
+msgstr "Onze bestemmingen"
+
+msgid "From the Caribbean to the heart of Europe, booked directly with the host."
+msgstr "Van de Cariben tot het hart van Europa, rechtstreeks geboekt bij de host."

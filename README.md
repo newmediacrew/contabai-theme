@@ -51,5 +51,5 @@ English, Dutch, German, Spanish, French and Portuguese.
 
 GPLv2 or later, see [LICENSE](LICENSE). Not covered by that licence:
 
-- Photos in `assets/img/` (hero, islands, host) are from [Pexels](https://www.pexels.com/license/) under the Pexels License.
+- Photos in `assets/img/` (hero, destinations, host) are from [Pexels](https://www.pexels.com/license/) under the Pexels License, except `assets/img/destinations/sr.webp`, which is from [Pixabay](https://pixabay.com/service/license-summary/) under the Pixabay Content License.
 - Fonts in `assets/fonts/` keep their own licences, listed in [assets/fonts/LICENSES.md](assets/fonts/LICENSES.md) (SIL Open Font License 1.1 and Ubuntu Font Licence 1.0).

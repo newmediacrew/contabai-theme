@@ -366,9 +366,6 @@ msgstr ""
 msgid "On hover"
 msgstr ""
 
-msgid "Our first islands"
-msgstr ""
-
 msgid "Overlay color"
 msgstr ""
 
@@ -570,13 +567,7 @@ msgstr ""
 msgid "Use listing cover photos"
 msgstr ""
 
-msgid "We are starting close to home, in the Dutch Caribbean — and rolling out worldwide from there."
-msgstr ""
-
 msgid "We were tired of watching that. So Mitabon works the other way round — you book straight with the host, the money never passes through us, and no platform commission inflates the price. Fair for you, fair for the people who open their doors."
-msgstr ""
-
-msgid "Where it all starts"
 msgstr ""
 
 msgid "Why Mitabon"
@@ -620,8 +611,6 @@ msgstr ""
 
 msgid "Release notes"
 msgstr ""
-
-
 
 #, php-format
 msgid "GitHub is not reachable: %s"
@@ -682,4 +671,13 @@ msgid "Language"
 msgstr ""
 
 msgid "Cookie settings"
+msgstr ""
+
+msgid "Where to next?"
+msgstr ""
+
+msgid "Our destinations"
+msgstr ""
+
+msgid "From the Caribbean to the heart of Europe, booked directly with the host."
 msgstr ""
