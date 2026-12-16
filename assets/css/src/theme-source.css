@@ -206,6 +206,17 @@
 .contabai-post-quote { margin-block: 2rem; padding-left: 1.5rem; border-left: 4px solid var(--theme-color, #ff5400); }
 .contabai-post-quote p { margin: 0; font-size: clamp(1.25rem, 2.5vw, 1.6rem); line-height: 1.35; color: var(--heading-color, #111827); }
 .contabai-post-quote-cite { margin-top: .75rem; font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--eyebrow-color, #8f5320); }
+.contabai-post-table { margin-block: 2rem; }
+.contabai-post-table-scroll { overflow-x: auto; border: 1px solid #e5e5e5; border-radius: 1rem; background: #fff; }
+.contabai-post-table table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.5; }
+.contabai-post-table th, .contabai-post-table td { padding: .75rem 1rem; border-bottom: 1px solid #eeeeee; text-align: left; vertical-align: top; color: var(--content-text-color, #374151); font-variant-numeric: tabular-nums; }
+.contabai-post-table tbody tr:last-child > * { border-bottom: 0; }
+.contabai-post-table thead th { background: #fafafa; border-bottom-color: #e5e5e5; color: #6b6b6b; font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+.contabai-post-table tbody th { color: var(--heading-color, #111827); font-weight: 600; }
+.contabai-post-table .is-highlight { background: color-mix(in srgb, var(--theme-color, #ff5400) 7%, #fff); }
+.contabai-post-table thead .is-highlight { background: color-mix(in srgb, var(--theme-color, #ff5400) 12%, #fff); color: var(--theme-color, #ff5400); }
+.contabai-post-table figcaption { margin-top: .625rem; font-size: .875rem; color: #6b6b6b; }
+@media (min-width: 640px) { .contabai-post-table th, .contabai-post-table td { padding: .875rem 1.25rem; } }
 
 .contabai-heading { font-weight: var(--heading-weight, 700); line-height: var(--heading-line-height, 1.2); }
 

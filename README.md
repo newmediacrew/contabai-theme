@@ -36,8 +36,16 @@ Designed blocks for blog posts. Facts, picks and the FAQ sit on a full-width pho
 | `[mitabon_list]` | `[mitabon_item label]` (label optional) | `title`, `style` (`dot`/`check`/`links`), `columns` (`2`), `band` (`no`/`yes`), `image` |
 | `[mitabon_faq]` | `[mitabon_q q]`, or `[mitabon_question]` inside it for a question with quotes | `title`, `image` |
 | `[mitabon_quote]` | — | `cite` |
+| `[mitabon_table]` | `[mitabon_row label]` (cells separated by `\|`) | `title`, `head` (column headers separated by `\|`, the first one above the row labels, may be empty), `highlight` (column number to tint), `caption` |
 
-Text goes between the opening and closing tag; `<p>`, `<strong>`, `<em>` and `<a href>` are kept. Labels are printed as given (include the colon yourself). With `style="links"` each item is a card, made clickable by the link inside it. With Yoast SEO, the FAQ and the cards that have a `schema` type are added to the page's structured data.
+Text goes between the opening and closing tag; `<p>`, `<strong>`, `<em>` and `<a href>` are kept. Labels are printed as given (include the colon yourself). With `style="links"` each item is a card, made clickable by the link inside it. A table scrolls sideways inside its card on a narrow screen:
+
+```
+[mitabon_table head="|Split fee (before)|Single fee (now)" highlight="3" caption="Booking subtotal of €1,000"]
+[mitabon_row label="Host fee"]€30 (3%) | €155 (15.5%)[/mitabon_row]
+[mitabon_row label="Your payout"]€970 | <strong>€845</strong>[/mitabon_row]
+[/mitabon_table]
+``` With Yoast SEO, the FAQ and the cards that have a `schema` type are added to the page's structured data.
 
 ## Updates
 

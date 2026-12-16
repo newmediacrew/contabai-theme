@@ -23,6 +23,9 @@ class PostShortcodes
         add_shortcode('mitabon_q', [$this, 'question']);
         add_shortcode('mitabon_list', [$this, 'bulletList']);
         add_shortcode('mitabon_quote', [$this, 'quote']);
+        add_shortcode('mitabon_table', [$this, 'table']);
+        add_shortcode('mitabon_item', '__return_empty_string');
+        add_shortcode('mitabon_row', '__return_empty_string');
         add_filter('wpseo_schema_graph', [$this, 'schema'], 10, 2);
     }
 
@@ -182,6 +185,42 @@ class PostShortcodes
         $list   = ($atts['title'] !== '' ? '<h3>' . esc_html($atts['title']) . '</h3>' : '') . '<ul class="m-0 mb-6 list-none p-0 ' . $layout . '">' . $items . '</ul>';
 
         return $atts['band'] === 'yes' ? self::band('', $list, $atts['image']) : $list;
+    }
+
+    public function table($atts, $content = ''): string
+    {
+        $atts      = shortcode_atts(['title' => '', 'head' => '', 'highlight' => '', 'caption' => ''], $atts, 'mitabon_table');
+        $highlight = absint($atts['highlight']);
+        $cell      = function (string $tag, string $text, int $column, string $attrs = '') use ($highlight): string {
+            return '<' . $tag . $attrs . ($column === $highlight ? ' class="is-highlight"' : '') . '>' . $text . '</' . $tag . '>';
+        };
+
+        $head = '';
+        if ($atts['head'] !== '') {
+            foreach (array_map('trim', explode('|', $atts['head'])) as $i => $label) {
+                $head .= $cell('th', esc_html($label), $i + 1, ' scope="col"');
+            }
+            $head = '<thead><tr>' . $head . '</tr></thead>';
+        }
+
+        $rows = '';
+        preg_match_all('/' . get_shortcode_regex(['mitabon_row']) . '/', (string) $content, $matches, PREG_SET_ORDER);
+        foreach ($matches as $m) {
+            $row  = shortcode_atts(['label' => ''], shortcode_parse_atts($m[3]));
+            $line = $cell('th', esc_html($row['label']), 1, ' scope="row"');
+            foreach (array_map('trim', explode('|', self::text($m[5]))) as $i => $text) {
+                $line .= $cell('td', $text, $i + 2);
+            }
+            $rows .= '<tr>' . $line . '</tr>';
+        }
+
+        $out = $atts['title'] !== '' ? '<h3>' . esc_html($atts['title']) . '</h3>' : '';
+        $out .= '<figure class="contabai-post-table"><div class="contabai-post-table-scroll"><table>' . $head . '<tbody>' . $rows . '</tbody></table></div>';
+        if ($atts['caption'] !== '') {
+            $out .= '<figcaption>' . esc_html($atts['caption']) . '</figcaption>';
+        }
+
+        return $out . '</figure>';
     }
 
     public function quote($atts, $content = ''): string
